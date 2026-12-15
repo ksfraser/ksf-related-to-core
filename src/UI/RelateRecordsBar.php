@@ -131,7 +131,7 @@ class RelateRecordsBar
         $html .= '<input type="hidden" name="relate_lhs_id" value="' .         call_user_func($this->escape,(string) $this->lhsId) . '">';
         $html .= '<label for="relate_type">' .         call_user_func($this->translate,'Type') . ':</label> ';
         $html .= $this->renderTypeSelect();
-        echo ' ';
+        $html .= ' ';
         $html .= $this->renderRecordSelect();
         $html .= ' <button type="submit" class="button">' .         call_user_func($this->translate,'Relate') . '</button>';
         $html .= '</form>';
@@ -259,9 +259,19 @@ class RelateRecordsBar
         return '#';
     }
 
+    private function escape(string $value): string
+    {
+        return (string) call_user_func($this->escape, $value);
+    }
+
     private function defaultEscape(string $value): string
     {
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+    }
+
+    private function translate(string $value): string
+    {
+        return (string) call_user_func($this->translate, $value);
     }
 
     private function defaultTranslate(string $value): string

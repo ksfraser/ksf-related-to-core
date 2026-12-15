@@ -217,9 +217,19 @@ class DefaultRelatedRecordsRenderer implements RelatedRecordsRendererInterface
         return '#';
     }
 
+    private function escape(string $value): string
+    {
+        return (string) call_user_func($this->escape, $value);
+    }
+
     private function defaultEscape($value)
     {
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+    }
+
+    private function translate(string $value): string
+    {
+        return (string) call_user_func($this->translate, $value);
     }
 
     private function defaultTranslate($value)
